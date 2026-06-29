@@ -1,0 +1,70 @@
+@BEGIN 0000 ; Başlangıç adresi 0000
+
+START: CALL EKRANTEMIZLEME ; Tüm LED'leri kapat
+       CALL BEKLEMEKISA ; Küçük bir başlangıç gecikmesi
+
+ANADONGU: CALL DURISARETI ; "D" sembolünü göster
+           CALL BEKLEMEUZUN ; Uzun gecikme
+           CALL GECISARETI ; "G" sembolünü göster
+           CALL BEKLEMEUZUN ; Uzun gecikme
+           CALL IKAZSEMBOLU ; "!" sembolünü göster
+           CALL BEKLEMEUZUN ; Uzun gecikme
+           JMP ANADONGU ; Sonsuz döngü
+
+EKRANTEMIZLEME: MVI A, 00 ; Bütün portlara 0 yaz
+               OUT 00 ; Port 0
+               OUT 01 ; Port 1
+               OUT 02 ; Port 2
+               OUT 03 ; Port 3
+               OUT 04 ; Port 4
+               RET
+
+DURISARETI: MVI A, F0 ; 01111110 (üst satır)
+           OUT 00 ; Port 0
+           MVI A, 88 ; 10000001
+           OUT 01 ; Port 1
+           MVI A, 88 ; 10111101
+           OUT 02 ; Port 2
+           MVI A, 88 ; 11000011
+           OUT 03 ; Port 3
+           MVI A, F0 ; 01111110 (alt satır)
+           OUT 04 ; Port 4
+           RET
+
+GECISARETI: MVI A, 7E ; 01111110 (üst satır)
+         OUT 00 ; Port 0
+         MVI A, 80 ; 10000000
+         OUT 01 ; Port 1
+         MVI A, 9E ; 10011110
+         OUT 02 ; Port 2
+         MVI A, 82 ; 10000010
+         OUT 03 ; Port 3
+         MVI A, 7E ; 01111110 (alt satır)
+         OUT 04 ; Port 4
+         RET
+
+IKAZSEMBOLU: MVI A, 18 ; 00011000 (üst satır)
+           OUT 00 ; Port 0
+           MVI A, 18 ; 00011000
+           OUT 01 ; Port 1
+           MVI A, 18 ; 00011000
+           OUT 02 ; Port 2
+           MVI A, 00 ; 00000000
+           OUT 03 ; Port 3
+           MVI A, 18 ; 00011000 (alt satır)
+           OUT 04 ; Port 4
+           RET
+
+BEKLEMEUZUN: LXI D, FFFF ; Uzun gecikme için başlangıç değeri
+            DONGU1: DCX D ; Sayaç azalt
+                       MOV A, D ; Sayaç sıfır mı kontrol et
+                       ORA E ; Alt byte sıfır mı kontrol et
+                       JNZ DONGU1 ; Sıfır değilse döngüye devam
+                       RET
+
+BEKLEMEKISA: LXI D, 0FFF ; Küçük gecikme için başlangıç değeri
+       DONGU2: DCX D ; Sayaç azalt
+                  MOV A, D ; Sayaç sıfır mı kontrol et
+                  ORA E ; Alt byte sıfır mı kontrol et
+                  JNZ DONGU2 ; Sıfır değilse döngüye devam
+                  RET

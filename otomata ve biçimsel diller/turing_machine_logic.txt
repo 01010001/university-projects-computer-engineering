@@ -1,0 +1,32 @@
+This Turing machine is designed to simulate the behavior of the existing DFA. By maintaining the deterministic structure of the DFA, the Turing machine reads the input sequence on the tape and processes it according to the transitions in the DFA. The working logic of this Turing machine is explained below:
+
+1. Turing Machine Definition
+A Turing machine maps the properties of the DFA to the following components:
+
+States: The states of the DFA are used as the states of the Turing machine.
+Tape Alphabet: The input alphabet of the DFA ['a', 'b', 'c'] and the blank symbol ['_'] are expanded as the tape alphabet for the Turing machine.
+Transitions: Each transition of the DFA is converted into the transition table of the Turing machine.
+Start State: The start state of the DFA is also assigned as the start state of the Turing machine.
+Accept States: The accept states of the DFA are linked to the "HALT" state in the Turing machine.
+
+2. Working Logic
+Start State:
+
+The Turing machine reads the first symbol on the tape.
+Using this symbol, it looks at the DFA's transition table and determines which state it should transition to.
+
+Transitions:
+
+The symbol on the tape is processed according to the transition rule in the current state:
+The symbol is left in place (or unmodified).
+The read/write head moves to the right (R).
+The machine transitions to the target state.
+
+Accept State:
+
+If the Turing machine reaches an accept state of the DFA and all symbols on the tape have been processed:
+When the blank symbol (_) is encountered, the machine transitions to the "HALT" state and terminates the process.
+
+Halt State:
+
+The Turing machine stops the process and decides whether the input sequence is accepted by the DFA.

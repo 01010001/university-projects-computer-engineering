@@ -1,0 +1,4 @@
+projenin devresini logisim-evolution programında tasarladık.
+proje kodu jsim8085 progrmaında yazılmıştır.
+projemiz bir trafik ışığını 40 adet led kapsamında ifade etmektedir.
+

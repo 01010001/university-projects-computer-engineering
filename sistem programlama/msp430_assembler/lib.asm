@@ -1,0 +1,3 @@
+; lib.asm
+X .set 0x1233
+X2 .set 0x1234

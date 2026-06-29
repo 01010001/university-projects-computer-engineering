@@ -1,0 +1,9 @@
+Bu projenin tasariminda Logisim programi kullanilmistir.
+https://sourceforge.net/projects/circuit/
+
+Tasarlarken yardim aldigim harici kaynaklar:
+https://live.staticflickr.com/114/304858232_421a2b1843_k.jpg
+http://www.cburch.com/logisim/docs/2.3.0/guide/index.html
+https://github.com/LadyPary/MorisManoBasicComputer
+https://ia800207.us.archive.org/23/items/Chapter3_201404/Chapter33.pdf
+
