@@ -1,8 +1,8 @@
-# Computer Engineering Course Projects Portfolio
+# Computer Engineering Projects Portfolio
 
-This repository contains a collection of projects, assignments, and laboratory work completed during my Computer Engineering studies. The repository is organized by course, and each folder demonstrates the practical application of theoretical concepts learned throughout the curriculum.
+This repository contains a collection of projects, assignments, and laboratory work completed during my Bachelors Computer Engineering studies. The repository is organized by course, and each folder demonstrates the practical application of theoretical concepts learned throughout the curriculum.
 
-Below is a professional index summarizing the core technologies and capstone projects completed across the curriculum. Click on any course name to jump directly to its detailed section.
+Click on any course name to jump directly to its detailed section.
 
 ### 📚 Course Projects Index
 
